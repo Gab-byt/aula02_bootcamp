@@ -1,5 +1,4 @@
 import math
-import date
 
 # #### Inteiros (`int`)
 
@@ -128,7 +127,84 @@ print(numero1 != numero2)
 # #### try-except e if
 
 # 21: Conversor de Temperatura
+try:
+    celsius = float(input("digite a temperatura em celsius: "))
+    fahrenheit = 9 * celsius / 5 + 32
+    print(f"{celsius}°C = {fahrenheit}°F")
+except ValueError: 
+    print("Erro: você não digitou um número válido.")
+
 # 22: Verificador de Palíndromo
+try:
+    fraseOuPalavra = input("Digite uma palavra ou frase: ")
+    
+    if isinstance(fraseOuPalavra, str):
+        formatado = fraseOuPalavra.replace(" ", "").lower()
+        if formatado == formatado[::-1]:
+            print("E um palíndromo")
+        else:
+            print("Não é um palíndromo.")   
+    else:
+        raise TypeError("A entrada não é uma string.")
+except TypeError:
+    print("Erro: a entrada precisa ser uma string.")
+
 # 23: Calculadora Simples
+try: 
+
+    num1 = float(input("Digite um número: "))
+    num2 = float(input("Digite outro número: "))
+    operador = (input("Digite o operador: "))
+
+    if operador == "+":
+        print(num1 + num2)
+    elif operador == "-":
+        print(num1 - num2)
+    elif operador == "*":
+        print(num1 * num2)
+    elif operador == "/":
+        if num2 == 0:
+            print("não posso dividir por zero")
+        else:
+            print(num1 / num2)
+    else:
+        print("o operador escolhido foi inválido")
+
+except ValueError:
+    print("Erro: a escolha foi inválida")
+
+
 # 24: Classificador de Números
-# 25: Conversão de Tipo com Validação    
+
+try:
+    numero = float(input("Digite um número"))
+
+    if (numero > 0):
+        print("o resultado é positivo")
+    elif(numero < 0):
+        print("o resultado é negativo")
+    else:
+        print("o resultado esperado foi zero ")
+
+    if numero % 2 == 0:
+        print("Par")
+    else:
+        print("ìmpar") 
+
+except ValueError:
+    print("houve erro na escolha")
+
+# 25: Conversão de Tipo com Validação
+
+try:
+    entrada = str(input("Digite uma lista de números separados por vírgula: "))
+    partes = entrada.split(",")
+    numeros = []
+
+    for p in partes:
+        numeros.append(int(p.strip()))
+
+    print("Lista de inteiros: ", numeros)
+
+except ValueError:
+    print("Erro: certifique-se de que todos os elementos são números inteiros válidos.")    
